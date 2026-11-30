@@ -9,7 +9,7 @@ const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const base = process.env.SITE_URL || 'http://127.0.0.1:8766';
 const output = process.env.QA_OUTPUT || fs.mkdtempSync(path.join(os.tmpdir(), 'ziburio-review-'));
-const pages = ['index', 'about', 'work', 'support'];
+const pages = ['index', 'about', 'work', 'support', 'insights'];
 const sourcePages = ['index', 'about', 'work', 'skaitmeniniai-knygnesiai', 'principles'];
 const redirects = ['skaitmeniniai-knygnesiai', 'principles'];
 const sourceRef = process.env.SOURCE_REF || '8253480'; // Original five-page launch; keep the audit stable after committing.
@@ -40,7 +40,7 @@ const approvedLtName = text => text.replaceAll('Žiburio Foundation', 'Žiburio 
   assert.equal(config.git.deploymentEnabled['codex/foundation-design-review-2026-10-21'], false, 'Review branch could auto-deploy');
   const externalLinks = html => [...html.matchAll(/<a\b[^>]*href="((?:https:|mailto:)[^"]+)"/g)].map(match => match[1]);
   const currentLinks = new Set(Object.values(updated).flatMap(externalLinks));
-  const expectedNav = ['index.html', 'work.html', 'about.html', 'support.html'];
+  const expectedNav = ['index.html', 'work.html', 'insights.html', 'about.html', 'support.html'];
   for (const name of pages) {
     assert(!updated[name].includes('https://archyvas.ziburioltmokykla.org/internship'), `Old internship destination: ${name}`);
     for (const href of expectedNav) assert(updated[name].includes(`href="${href}"`), `Missing navigation link ${href}: ${name}`);
@@ -117,7 +117,7 @@ const approvedLtName = text => text.replaceAll('Žiburio Foundation', 'Žiburio 
           if (width <= 900) {
             await page.locator('.menu-button').click();
             assert(await page.locator('#site-nav').isVisible(), 'Mobile menu did not open');
-            assert.equal(await page.locator('#site-nav a:visible').count(), 4);
+            assert.equal(await page.locator('#site-nav a:visible').count(), expectedNav.length);
             await page.keyboard.press('Escape');
             assert(!(await page.locator('#site-nav').isVisible()), 'Mobile menu did not close');
           }
@@ -154,6 +154,6 @@ const approvedLtName = text => text.replaceAll('Žiburio Foundation', 'Žiburio 
     await privatePage.locator('.langbtn[data-l="lt"]').click();
     assert.equal(await privatePage.locator('html').getAttribute('lang'), 'lt', 'Language switch requires localStorage');
     await noStorage.close();
-    console.log(JSON.stringify({ passed: results.length, languages: ['en', 'lt'], widths: [360, 390, 768, 1440], checks: ['language isolation', 'image loading', 'heading structure', 'overflow', 'links', 'four-item mobile menu', 'language persistence', 'principles and support copy', 'no-JS navigation', 'blocked-storage switching', 'hero matches requested English reframing; Lithuanian unchanged', 'retired founding copy retained in review archive', 'protected Lithuanian retained', 'no restricted public claims or forms', 'review branch auto-deployment disabled', 'approved external links retained'], screenshots: output }, null, 2));
+    console.log(JSON.stringify({ passed: results.length, languages: ['en', 'lt'], widths: [360, 390, 768, 1440], checks: ['language isolation', 'image loading', 'heading structure', 'overflow', 'links', 'mobile navigation', 'language persistence', 'principles and support copy', 'no-JS navigation', 'blocked-storage switching', 'hero matches requested English reframing; Lithuanian unchanged', 'retired founding copy retained in review archive', 'protected Lithuanian retained', 'no restricted public claims or forms', 'review branch auto-deployment disabled', 'approved external links retained'], screenshots: output }, null, 2));
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

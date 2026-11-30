@@ -4,7 +4,8 @@
   "trailingSlash": false,
   "git": {
     "deploymentEnabled": {
-      "codex/foundation-design-review-2026-10-21": false
+      "codex/foundation-design-review-2026-10-21": false,
+      "codex/foundation-insights": false
     }
   },
   "headers": [
