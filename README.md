@@ -1,6 +1,6 @@
 # ziburiofoundation.org
 
-The public website of Žiburio Foundation, a Michigan nonprofit. Four active static pages, no build step, no analytics, no third-party forms. Contact is a mailto link only. English and Lithuanian, switched in the page; the choice is kept in that visitor's own browser and sent nowhere. Two former page URLs remain as local redirects so older links continue to work.
+The public website of Žiburio Foundation, a Michigan nonprofit. Five active static pages, no build step, no analytics, no third-party forms. Contact is a mailto link only. English and Lithuanian, switched in the page; the choice is kept in that visitor's own browser and sent nowhere. Two former page URLs remain as local redirects so older links continue to work.
 
 Hosting: Vercel, team `lietuvaais-projects` (the Foundation's team, where lietuva.ai runs). Domain: `ziburiofoundation.org`, registered at Porkbun; the DNS record is added by Vilija.
 
@@ -30,10 +30,13 @@ Hosting: Vercel, team `lietuvaais-projects` (the Foundation's team, where lietuv
 |---|---|
 | `index.html` | Photo hero, mission, short introductions to the internship, Archive, and parish research, plus one collection example |
 | `work.html` | The three projects, with the full internship narrative, photographs, workflow, and student book links |
+| `insights.html` | Bilingual essay index for Lithuanian heritage, youth, and AI |
 | `about.html` | Foundation background, institutional continuity, the four commitments, and Source · Inference · Authority |
 | `support.html` | A short bilingual invitation to support, contribute collections, or collaborate; mailto contact only |
 | `skaitmeniniai-knygnesiai.html` | Redirect to the internship on Our Work |
 | `principles.html` | Redirect to the commitments on About |
+
+For each approved Insights essay, add a static page at a stable root-level URL such as `insights-essay-slug.html`. Reuse the Insights header, language switch, and footer, and put the full English and Lithuanian texts in their respective language blocks under an `article` with the existing `reading` class. Give the essay its own title and description, keep Insights marked as the current navigation section with `aria-current="location"`, and link back to the index. Replace the first-essay notice with a list of published essays when the first one is approved. Share the individual essay URL on LinkedIn after publication.
 
 The original pages were generated from the Claude Design canvas "Žiburio Foundation site" (`claude.ai/artifact/Qr7YNA5jQ3sXV5ykYMWgtm`) by `build_site.py`, which lives with the canvas in the session scratchpad, not in this repository. The October 21 revision is edited directly here, with shared `site.css` and `site.js`; there is still no build step. Re-exporting the old canvas would overwrite the new layouts and copy. Reconcile changes rather than replacing these files.
 
